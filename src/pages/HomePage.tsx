@@ -58,9 +58,8 @@ export function HomePage() {
         <img
           src={MEDIA.heroImage}
           alt="Focused athlete preparing for a barbell deadlift inside Forge Athletic House"
-          className={`absolute inset-0 h-full w-full object-cover object-right animate-hero-zoom ${
-            motionPaused ? 'is-paused' : ''
-          }`}
+          className={`absolute inset-0 h-full w-full object-cover object-right animate-hero-zoom ${motionPaused ? 'is-paused' : ''
+            }`}
         />
 
         {/* Editorial left-to-right scrim for crisp text legibility */}
@@ -109,46 +108,6 @@ export function HomePage() {
             </div>
           </div>
         </div>
-
-        {/* Bottom bar anchored inside 100svh: Motion toggle + Glass Stats Strip */}
-        <div className="relative z-10 mx-auto w-full max-w-[1520px] px-5 sm:px-8 lg:px-14 xl:px-20 pb-7 pt-4">
-          <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 rounded-[12px] border border-white/15 bg-[#121e2b]/58 backdrop-blur-xl p-4 sm:p-5 max-w-3xl">
-              {HERO_STATS.map((stat) => (
-                <div key={stat.label} className="px-2 sm:border-r sm:last:border-r-0 border-white/12">
-                  <div className="font-display text-[30px] sm:text-[34px] font-extrabold leading-none text-white">
-                    {stat.value}
-                  </div>
-                  <div className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/65">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between xl:justify-end gap-5">
-              <button
-                type="button"
-                onClick={() => setMotionPaused((prev) => !prev)}
-                aria-label={motionPaused ? 'Play background motion' : 'Pause background motion'}
-                aria-pressed={motionPaused}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[12px] font-medium text-white/90 backdrop-blur-md transition-colors hover:bg-white/20"
-              >
-                {motionPaused ? (
-                  <Play className="h-3.5 w-3.5" strokeWidth={2} />
-                ) : (
-                  <Pause className="h-3.5 w-3.5" strokeWidth={2} />
-                )}
-                <span>{motionPaused ? 'Play motion' : 'Pause motion'}</span>
-              </button>
-
-              <div className="hidden sm:flex items-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white/75">
-                <span className="h-px w-8 bg-white/40" />
-                <span>Scroll to explore</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* Section 2: Interactive Program Tabs */}
@@ -182,11 +141,10 @@ export function HomePage() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTabId(tab.id)}
-                    className={`inline-flex items-center gap-2 rounded-[7px] px-4 py-2.5 text-[13.5px] font-semibold transition-all duration-300 ${
-                      isActive
+                    className={`inline-flex items-center gap-2 rounded-[7px] px-4 py-2.5 text-[13.5px] font-semibold transition-all duration-300 ${isActive
                         ? 'bg-navy text-white shadow-[0_8px_18px_rgba(18,30,43,0.2)]'
                         : 'text-ink-muted hover:bg-cream hover:text-navy'
-                    }`}
+                      }`}
                   >
                     <ProgramIcon name={tab.icon} />
                     <span>{tab.tabLabel}</span>
@@ -293,11 +251,10 @@ export function HomePage() {
                       setActiveTabId(card.id);
                     }
                   }}
-                  className={`group relative flex h-[340px] sm:h-[370px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[12px] bg-navy p-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(18,30,43,0.22)] ${
-                    isSelected
+                  className={`group relative flex h-[340px] sm:h-[370px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[12px] bg-navy p-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(18,30,43,0.22)] ${isSelected
                       ? 'ring-2 ring-terracotta ring-offset-2 ring-offset-cream'
                       : ''
-                  }`}
+                    }`}
                 >
                   {/* Full-bleed background photo */}
                   <img
@@ -319,9 +276,8 @@ export function HomePage() {
                   {/* Subtle top-right number */}
                   <div className="relative z-10 flex justify-end">
                     <span
-                      className={`font-display text-[17px] font-bold tracking-[0.06em] ${
-                        isSelected ? 'text-[#ff9c7d]' : 'text-white/85'
-                      }`}
+                      className={`font-display text-[17px] font-bold tracking-[0.06em] ${isSelected ? 'text-[#ff9c7d]' : 'text-white/85'
+                        }`}
                     >
                       {card.number}
                     </span>
@@ -336,9 +292,8 @@ export function HomePage() {
                       {card.tagline}
                     </p>
                     <span
-                      className={`mt-4 inline-flex items-center gap-2 text-[13.5px] font-semibold transition-transform duration-300 group-hover:translate-x-1 ${
-                        isSelected ? 'text-[#ff9c7d]' : 'text-white'
-                      }`}
+                      className={`mt-4 inline-flex items-center gap-2 text-[13.5px] font-semibold transition-transform duration-300 group-hover:translate-x-1 ${isSelected ? 'text-[#ff9c7d]' : 'text-white'
+                        }`}
                     >
                       <span>{isSelected ? 'Viewing details above' : 'Preview program'}</span>
                       <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
@@ -539,11 +494,10 @@ export function HomePage() {
                         aria-label={`View testimonial from ${item.name}`}
                         aria-current={idx === activeTestimonial ? 'true' : undefined}
                         onClick={() => setActiveTestimonial(idx)}
-                        className={`h-2 rounded-full transition-all duration-300 ${
-                          idx === activeTestimonial
+                        className={`h-2 rounded-full transition-all duration-300 ${idx === activeTestimonial
                             ? 'w-7 bg-terracotta'
                             : 'w-2 bg-line-strong hover:bg-navy/40'
-                        }`}
+                          }`}
                       />
                     ))}
                   </div>
